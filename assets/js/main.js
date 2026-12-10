@@ -33,17 +33,6 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach((s) => spy.observe(s));
 
-    /* Product group jump-nav highlight */
-    const jumps = [...document.querySelectorAll(".pjump a")];
-    const groupSpy = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          jumps.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
-        }
-      });
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    document.querySelectorAll(".pgroup").forEach((g) => groupSpy.observe(g));
-
     /* Reveal on scroll */
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
@@ -79,6 +68,22 @@
     });
   });
 
+
+  /* Products: filter by service */
+  const bento = document.getElementById("bento");
+  const ptabs = document.querySelectorAll(".ptabs [role=tab]");
+  ptabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const f = tab.dataset.pfilter;
+      ptabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+      bento.classList.toggle("is-filtered", f !== "all");
+      bento.querySelectorAll(".tile").forEach((t) => {
+        const show = f === "all" || t.dataset.cat === f;
+        t.classList.toggle("is-hidden", !show);
+        if (show) { t.style.animation = "none"; t.offsetHeight; t.style.animation = ""; }
+      });
+    });
+  });
   /* "Request this service" pre-selects the form */
   const form = document.getElementById("quoteForm");
   const select = form.elements.service;

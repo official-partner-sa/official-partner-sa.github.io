@@ -305,132 +305,82 @@
         <p class="eyebrow">Our products · منتجاتنا</p>
         <h2>منتجات تحمل هويتك</h2>
       </div>
-      <p>منتجات منفّذة فعلياً بهويتنا، مقسّمة حسب الخدمة. اختر المنتج واطلبه بهوية علامتك.</p>
+      <p>اختر القسم، ثم اضغط على أي منتج لطلبه بهوية علامتك.</p>
     </header>
 
-    <nav class="pjump reveal" aria-label="أقسام المنتجات">
-      <a href="#p-apparel"><b>01</b> الملابس والزي الموحد</a>
-      <a href="#p-gifts"><b>02</b> الهدايا الدعائية</a>
-      <a href="#p-print"><b>03</b> المطبوعات والبنرات</a>
-      <a href="#p-flags"><b>04</b> الأعلام والسبليميشن</a>
-    </nav>
-
-    <!-- 01 -->
-    <div class="pgroup" id="p-apparel">
-      <header class="pgroup-head reveal">
-        <span class="pgroup-no">01</span>
-        <h3>الملابس والزي الموحد</h3>
-        <p>زي موحد لفرق العمل والفعاليات، بطباعة أو تطريز يدوم.</p>
-      </header>
-      <div class="pgrid">
-        <article class="prod prod-wide reveal">
-          <div class="prod-media"><img src="assets/img/products/apparel.jpg" alt="تيشيرتات وهوديات كريمي وأسود مطبوع عليها شعار الشريك الرسمي" loading="lazy"></div>
-          <div class="prod-info">
-            <h4>تيشيرتات وهوديات</h4>
-            <p>تيشيرتات قطنية وهوديات بسحاب أو بدون، بألوان هويتك وشعارك على الصدر أو الظهر.</p>
-            <a class="prod-cta" href="#contact" data-service="الملابس والزي الموحد" data-product="تيشيرتات وهوديات">اطلب هذا المنتج <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </article>
-      </div>
+    <div class="ptabs reveal" role="tablist" aria-label="أقسام المنتجات">
+      <button role="tab" aria-selected="true" data-pfilter="all">الكل <b>9</b></button>
+      <button role="tab" aria-selected="false" data-pfilter="apparel">الملابس والزي الموحد <b>1</b></button>
+      <button role="tab" aria-selected="false" data-pfilter="gifts">الهدايا الدعائية <b>3</b></button>
+      <button role="tab" aria-selected="false" data-pfilter="print">المطبوعات والبنرات <b>2</b></button>
+      <button role="tab" aria-selected="false" data-pfilter="flags">الأعلام والسبليميشن <b>3</b></button>
     </div>
 
-    <!-- 02 -->
-    <div class="pgroup" id="p-gifts">
-      <header class="pgroup-head reveal">
-        <span class="pgroup-no">02</span>
-        <h3>الهدايا الدعائية</h3>
-        <p>هدايا عملية يستخدمها عميلك كل يوم، فتبقى علامتك أمامه.</p>
-      </header>
-      <div class="pgrid pgrid-3">
-        <article class="prod reveal">
-          <div class="prod-media"><img src="assets/img/products/tumbler.jpg" alt="مغ حراري مغلّف بتصميم هوية الشريك الرسمي" loading="lazy"></div>
-          <div class="prod-info">
-            <h4>مغ حراري</h4>
-            <p>مغ ستانلس بغطاء محكم، مغلّف بالكامل بتصميم هويتك.</p>
-            <a class="prod-cta" href="#contact" data-service="الهدايا الدعائية" data-product="مغ حراري">اطلب هذا المنتج <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </article>
-        <article class="prod reveal">
-          <div class="prod-media"><img src="assets/img/products/tote-bag.jpg" alt="توت باغ قماشي مطبوع بالشعار ونقاط الهوية" loading="lazy"></div>
-          <div class="prod-info">
-            <h4>توت باغ</h4>
-            <p>حقيبة قماشية مطبوعة، هدية عملية للمعارض والفعاليات.</p>
-            <a class="prod-cta" href="#contact" data-service="الهدايا الدعائية" data-product="توت باغ">اطلب هذا المنتج <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </article>
-        <article class="prod reveal">
-          <div class="prod-media"><img src="assets/img/products/pouches.jpg" alt="أكياس قماشية برباط بلونين كريمي وأسود" loading="lazy"></div>
-          <div class="prod-info">
-            <h4>أكياس قماشية برباط</h4>
-            <p>أكياس برباط للهدايا والتغليف، بالكريمي أو الأسود.</p>
-            <a class="prod-cta" href="#contact" data-service="الهدايا الدعائية" data-product="أكياس قماشية برباط">اطلب هذا المنتج <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </article>
-      </div>
+    <div class="bento" id="bento">
+      <article class="tile t-big" data-cat="apparel">
+        <div class="tile-media"><img src="assets/img/products/apparel.jpg" alt="تيشيرتات وهوديات كريمي وأسود مطبوع عليها شعار الشريك الرسمي" loading="lazy"></div>
+        <div class="tile-foot">
+          <div><span class="tile-cat">الملابس والزي الموحد</span><h3>تيشيرتات وهوديات</h3><p>قطنية، بسحاب أو بدون — طباعة أو تطريز بألوان هويتك.</p></div>
+          <a class="tile-cta" href="#contact" data-service="الملابس والزي الموحد" data-product="تيشيرتات وهوديات" aria-label="اطلب تيشيرتات وهوديات"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="tile " data-cat="gifts">
+        <div class="tile-media"><img src="assets/img/products/tumbler.jpg" alt="مغ حراري مغلّف بتصميم الهوية" loading="lazy"></div>
+        <div class="tile-foot">
+          <div><span class="tile-cat">الهدايا الدعائية</span><h3>مغ حراري</h3><p>ستانلس بغطاء محكم، مغلّف بتصميمك.</p></div>
+          <a class="tile-cta" href="#contact" data-service="الهدايا الدعائية" data-product="مغ حراري" aria-label="اطلب مغ حراري"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="tile " data-cat="gifts">
+        <div class="tile-media"><img src="assets/img/products/tote-bag.jpg" alt="توت باغ قماشي مطبوع بالشعار" loading="lazy"></div>
+        <div class="tile-foot">
+          <div><span class="tile-cat">الهدايا الدعائية</span><h3>توت باغ</h3><p>حقيبة قماشية للمعارض والفعاليات.</p></div>
+          <a class="tile-cta" href="#contact" data-service="الهدايا الدعائية" data-product="توت باغ" aria-label="اطلب توت باغ"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="tile " data-cat="gifts">
+        <div class="tile-media"><img src="assets/img/products/pouches.jpg" alt="أكياس قماشية برباط كريمي وأسود" loading="lazy"></div>
+        <div class="tile-foot">
+          <div><span class="tile-cat">الهدايا الدعائية</span><h3>أكياس قماشية برباط</h3><p>للهدايا والتغليف، كريمي أو أسود.</p></div>
+          <a class="tile-cta" href="#contact" data-service="الهدايا الدعائية" data-product="أكياس قماشية برباط" aria-label="اطلب أكياس قماشية برباط"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="tile " data-cat="print">
+        <div class="tile-media"><img src="assets/img/products/business-cards.jpg" alt="كروت شخصية بوجه أسود ووجه كريمي" loading="lazy"></div>
+        <div class="tile-foot">
+          <div><span class="tile-cat">المطبوعات والبنرات</span><h3>كروت شخصية</h3><p>وجهان، خامات فاخرة وتشطيبات متعددة.</p></div>
+          <a class="tile-cta" href="#contact" data-service="المطبوعات الورقية" data-product="كروت شخصية" aria-label="اطلب كروت شخصية"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="tile t-tall" data-cat="print">
+        <div class="tile-media"><img src="assets/img/products/rollup.jpg" alt="رول أب مطبوع بهوية الشريك الرسمي" loading="lazy"></div>
+        <div class="tile-foot">
+          <div><span class="tile-cat">المطبوعات والبنرات</span><h3>بنرات ورول أب</h3><p>رول أب بحامل معدني، وبنرات بالمقاس.</p></div>
+          <a class="tile-cta" href="#contact" data-service="البراندينج واللوحات" data-product="بنرات ورول أب" aria-label="اطلب بنرات ورول أب"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="tile t-wide" data-cat="flags">
+        <div class="tile-media"><img src="assets/img/products/backdrop.jpg" alt="باك دروب قماشي على هيكل معدني" loading="lazy"></div>
+        <div class="tile-foot">
+          <div><span class="tile-cat">الأعلام والسبليميشن</span><h3>باك دروب</h3><p>خلفية قماشية للمؤتمرات والمنصّات.</p></div>
+          <a class="tile-cta" href="#contact" data-service="طباعة السبليميشن" data-product="باك دروب" aria-label="اطلب باك دروب"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="tile t-tall" data-cat="flags">
+        <div class="tile-media"><img src="assets/img/products/feather-flag.jpg" alt="علم ريشي بقاعدة ثابتة" loading="lazy"></div>
+        <div class="tile-foot">
+          <div><span class="tile-cat">الأعلام والسبليميشن</span><h3>أعلام ريشية</h3><p>بقاعدة ثابتة للواجهات والفعاليات.</p></div>
+          <a class="tile-cta" href="#contact" data-service="طباعة السبليميشن" data-product="أعلام ريشية" aria-label="اطلب أعلام ريشية"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="tile t-wide t-cover" data-cat="flags">
+        <div class="tile-media"><img src="assets/img/products/flag.jpg" alt="علم سارية مطبوع بهوية الشريك الرسمي" loading="lazy"></div>
+        <div class="tile-foot">
+          <div><span class="tile-cat">الأعلام والسبليميشن</span><h3>أعلام</h3><p>أعلام سارية ومكتبية بالسبليميشن.</p></div>
+          <a class="tile-cta" href="#contact" data-service="طباعة السبليميشن" data-product="أعلام" aria-label="اطلب أعلام"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
     </div>
-
-    <!-- 03 -->
-    <div class="pgroup" id="p-print">
-      <header class="pgroup-head reveal">
-        <span class="pgroup-no">03</span>
-        <h3>المطبوعات والبنرات</h3>
-        <p>من الكرت في يد عميلك إلى البنر في مدخل الفعالية.</p>
-      </header>
-      <div class="pgrid">
-        <article class="prod reveal">
-          <div class="prod-media"><img src="assets/img/products/business-cards.jpg" alt="كروت شخصية بوجه أسود ووجه كريمي" loading="lazy"></div>
-          <div class="prod-info">
-            <h4>كروت شخصية</h4>
-            <p>طباعة على الوجهين بخامات فاخرة وتشطيبات متعددة.</p>
-            <a class="prod-cta" href="#contact" data-service="المطبوعات الورقية" data-product="كروت شخصية">اطلب هذا المنتج <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </article>
-        <article class="prod reveal">
-          <div class="prod-media prod-media-tall"><img src="assets/img/products/rollup.jpg" alt="رول أب مطبوع يعرض خدمات الشريك الرسمي" loading="lazy"></div>
-          <div class="prod-info">
-            <h4>بنرات ورول أب</h4>
-            <p>رول أب بحامل معدني سهل الحمل، وبنرات بالمقاس الذي تحتاجه.</p>
-            <a class="prod-cta" href="#contact" data-service="البراندينج واللوحات" data-product="بنرات ورول أب">اطلب هذا المنتج <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </article>
-      </div>
-    </div>
-
-    <!-- 04 -->
-    <div class="pgroup" id="p-flags">
-      <header class="pgroup-head reveal">
-        <span class="pgroup-no">04</span>
-        <h3>الأعلام والسبليميشن</h3>
-        <p>طباعة سبليميشن بألوان ثابتة لا تبهت مع الشمس والغسيل.</p>
-      </header>
-      <div class="pgrid">
-        <article class="prod prod-wide reveal">
-          <div class="prod-media"><img src="assets/img/products/backdrop.jpg" alt="باك دروب قماشي على هيكل معدني بإضاءة" loading="lazy"></div>
-          <div class="prod-info">
-            <h4>باك دروب</h4>
-            <p>خلفية قماشية على هيكل معدني للمؤتمرات والمنصّات وتصوير الفعاليات.</p>
-            <a class="prod-cta" href="#contact" data-service="طباعة السبليميشن" data-product="باك دروب">اطلب هذا المنتج <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </article>
-        <article class="prod reveal">
-          <div class="prod-media prod-media-cover"><img src="assets/img/products/flag.jpg" alt="علم سارية مطبوع بهوية الشريك الرسمي" loading="lazy"></div>
-          <div class="prod-info">
-            <h4>أعلام</h4>
-            <p>أعلام سارية ومكتبية بمقاسات مختلفة.</p>
-            <a class="prod-cta" href="#contact" data-service="طباعة السبليميشن" data-product="أعلام">اطلب هذا المنتج <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </article>
-        <article class="prod reveal">
-          <div class="prod-media prod-media-tall"><img src="assets/img/products/feather-flag.jpg" alt="علم ريشي بقاعدة ثابتة" loading="lazy"></div>
-          <div class="prod-info">
-            <h4>أعلام ريشية</h4>
-            <p>بقاعدة ثابتة لواجهات المحلات والفعاليات الخارجية.</p>
-            <a class="prod-cta" href="#contact" data-service="طباعة السبليميشن" data-product="أعلام ريشية">اطلب هذا المنتج <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </article>
-      </div>
-    </div>
-
   </div>
 </section>
 
