@@ -23,8 +23,7 @@ assets/img/           الشعار بكل نسخه، صور المنتجات و�
 
 ## تعديلات شائعة
 - **رقم الواتساب**: `WA_NUMBER` في `assets/js/main.js` وروابط `wa.me` / `tel:` في `index.html`.
-- **إضافة منتج**: ضع الصورة في `assets/img/products/` ثم انسخ أي `<article class="tile">` داخل `#bento` في `#products`
-  وعدّل الاسم والوصف و`data-cat` (apparel · gifts · print · flags) — الأحجام: `t-big` · `t-tall` · `t-wide`، وحدّث الرقم في تبويب القسم.
+- **إضافة صورة منتج**: ضع الصورة في `assets/img/products/` ثم أضف `<figure class="slide">` (صورة + `figcaption` باسم المنتج) داخل `.slides` في بطاقة الخدمة المناسبة بقسم `#catalog`.
 - **إضافة خدمة**: انسخ أي `<article class="card">` في قسم `#catalog` وعدّل `data-cat` (print · promo · textile · signage · design).
 
 ## التشغيل محلياً

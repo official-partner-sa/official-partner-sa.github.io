@@ -68,22 +68,61 @@
     });
   });
 
+  /* Card photo sliders: autoplay, arrows, dots, swipe */
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".slider").forEach((slider, sIdx) => {
+    const track = slider.querySelector(".slides");
+    const slides = [...slider.querySelectorAll(".slide")];
+    let i = 0, timer = null, hovered = false, visible = false;
+    slides[0].classList.add("is-active");
+    if (slides.length < 2) return;
 
-  /* Products: filter by service */
-  const bento = document.getElementById("bento");
-  const ptabs = document.querySelectorAll(".ptabs [role=tab]");
-  ptabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const f = tab.dataset.pfilter;
-      ptabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
-      bento.classList.toggle("is-filtered", f !== "all");
-      bento.querySelectorAll(".tile").forEach((t) => {
-        const show = f === "all" || t.dataset.cat === f;
-        t.classList.toggle("is-hidden", !show);
-        if (show) { t.style.animation = "none"; t.offsetHeight; t.style.animation = ""; }
-      });
+    const arrow = '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>';
+    const prev = Object.assign(document.createElement("button"), { className: "sl-btn sl-prev", type: "button", innerHTML: arrow });
+    const next = Object.assign(document.createElement("button"), { className: "sl-btn sl-next", type: "button", innerHTML: arrow });
+    prev.setAttribute("aria-label", "الصورة السابقة");
+    next.setAttribute("aria-label", "الصورة التالية");
+    const dots = document.createElement("div");
+    dots.className = "sl-dots";
+    slides.forEach((s, k) => {
+      const d = document.createElement("button");
+      d.type = "button";
+      d.setAttribute("aria-label", s.querySelector("figcaption").textContent);
+      d.addEventListener("click", () => { go(k); restart(); });
+      dots.appendChild(d);
     });
+    slider.append(prev, next, dots);
+
+    const go = (k) => {
+      i = (k + slides.length) % slides.length;
+      track.style.transform = `translateX(${i * 100}%)`; // RTL track: positive moves to the next slide
+      slides.forEach((s, n) => s.classList.toggle("is-active", n === i));
+      [...dots.children].forEach((d, n) => d.setAttribute("aria-current", String(n === i)));
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const restart = () => {
+      stop();
+      if (!reduceMotion && visible && !hovered) timer = setInterval(() => go(i + 1), 3800 + sIdx * 350);
+    };
+    prev.addEventListener("click", () => { go(i - 1); restart(); });
+    next.addEventListener("click", () => { go(i + 1); restart(); });
+    slider.addEventListener("mouseenter", () => { hovered = true; stop(); });
+    slider.addEventListener("mouseleave", () => { hovered = false; restart(); });
+
+    let x0 = null;
+    slider.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+    slider.addEventListener("pointerup", (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { go(dx > 0 ? i + 1 : i - 1); restart(); }
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([en]) => { visible = en.isIntersecting; restart(); }, { threshold: 0.4 }).observe(slider);
+    }
+    go(0);
   });
+
   /* "Request this service" pre-selects the form */
   const form = document.getElementById("quoteForm");
   const select = form.elements.service;
@@ -91,7 +130,9 @@
     a.addEventListener("click", () => {
       select.value = a.dataset.service;
       select.classList.remove("invalid");
-      if (a.dataset.product) form.elements.details.value = `المنتج: ${a.dataset.product}\n`;
+      const active = a.closest(".card")?.querySelector(".slide.is-active figcaption");
+      const product = a.dataset.product || (active && active.textContent);
+      if (product) form.elements.details.value = `المنتج: ${product}\n`;
       setTimeout(() => form.elements.name.focus({ preventScroll: true }), 700);
     });
   });
