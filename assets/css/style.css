@@ -229,8 +229,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .card:hover .card-media img { transform: scale(1.05); }
 .card-media-pattern { background: var(--cream-2) var(--pattern); }
 .card-media-pattern img { width: 42%; height: auto; object-fit: contain; }
-.card-media-yellow { background: var(--yellow) var(--pattern); }
-.card-media-yellow .lanyard { width: 34%; height: 90%; margin-top: -8%; }
 .card-body { padding: 26px 26px 24px; display: flex; flex-direction: column; flex: 1; }
 .tag { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .card h3 { font-size: 24px; margin: 6px 0 10px; }
@@ -310,16 +308,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .steps h3 { font-size: 22px; margin-bottom: 8px; }
 .steps p { color: var(--muted); font-size: 16px; }
 
-/* =========================================================
-   VALUES
-   ========================================================= */
-.values { background: var(--ink); color: var(--cream); overflow: hidden; isolation: isolate; }
-.values-bg { position: absolute; inset: 0; z-index: -1; background: url("../img/halftone-dark.jpg") center / cover; opacity: .4; transform: scaleX(-1); }
-.values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.values article { background: rgba(35, 35, 35, .85); border: 1px solid var(--line-light); border-radius: var(--radius); padding: 34px 30px; backdrop-filter: blur(4px); }
-.values article .i-lg { color: var(--yellow); margin-bottom: 26px; }
-.values h3 { font-size: 26px; margin-bottom: 10px; }
-.values p { color: #CFCCC1; font-size: 17px; }
 
 /* =========================================================
    CONTACT
@@ -410,7 +398,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .hero-visual { max-width: 560px; width: 100%; margin-inline: auto; }
-  .pillars, .values-grid { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr; }
   .steps { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
   .steps::before { display: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
