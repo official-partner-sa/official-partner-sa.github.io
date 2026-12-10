@@ -33,6 +33,17 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach((s) => spy.observe(s));
 
+    /* Product group jump-nav highlight */
+    const jumps = [...document.querySelectorAll(".pjump a")];
+    const groupSpy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          jumps.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll(".pgroup").forEach((g) => groupSpy.observe(g));
+
     /* Reveal on scroll */
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
@@ -75,6 +86,7 @@
     a.addEventListener("click", () => {
       select.value = a.dataset.service;
       select.classList.remove("invalid");
+      if (a.dataset.product) form.elements.details.value = `المنتج: ${a.dataset.product}\n`;
       setTimeout(() => form.elements.name.focus({ preventScroll: true }), 700);
     });
   });
