@@ -165,17 +165,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hv-b { animation: floatY 8s ease-in-out -3s infinite; }
 @keyframes floatY { 50% { transform: translateY(-10px); } }
 
-/* =========================================================
-   MARQUEE
-   ========================================================= */
-.marquee { background: var(--yellow); color: var(--ink); overflow: hidden; border-block: 2px solid var(--ink); }
-.marquee-track { display: flex; align-items: center; gap: 28px; width: max-content; padding-block: 18px; animation: marquee 45s linear infinite; }
-.marquee span { font-weight: 800; font-size: 20px; white-space: nowrap; }
-.marquee i {
-  width: 40px; height: 20px; flex: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 36'%3E%3Cpath d='M36 18c6-10 24-10 24 0s-18 10-24 0-24-10-24 0 18 10 24 0Z' fill='none' stroke='%231A1A1A' stroke-width='5'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-@keyframes marquee { to { transform: translateX(50%); } }
 
 /* =========================================================
    ABOUT
