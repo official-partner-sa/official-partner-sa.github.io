@@ -361,6 +361,50 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .no-js .reveal { opacity: 1; transform: none; }
 
 /* =========================================================
+   COMPACT RHYTHM — shorter page, same content
+   ========================================================= */
+:root { --section: clamp(52px, 6.5vw, 88px); }
+.section-head { margin-bottom: clamp(26px, 3.5vw, 40px); }
+.section-head p:not(.eyebrow) { margin-top: 10px; font-size: 18px; }
+.hero { padding-block: clamp(48px, 6vw, 84px) clamp(56px, 7vw, 92px); }
+.hero .lead { margin-top: 18px; }
+.hero-actions { margin-top: 26px; }
+.hero-tags { margin-top: 26px; }
+.about-media { padding: clamp(16px, 2.5vw, 28px); }
+.pillar { padding: 28px 28px 26px; }
+.pillar-icon { width: 44px; height: 44px; margin-bottom: 16px; }
+.pillar h3 { font-size: 25px; margin-bottom: 8px; }
+.tabs { margin-bottom: 24px; }
+.cards { gap: 18px; }
+.card-media { aspect-ratio: 16 / 9; }
+.card-body { padding: 20px 22px 20px; }
+.card h3 { font-size: 22px; margin: 4px 0 8px; }
+.card-body > p { font-size: 15px; line-height: 1.65; }
+.chips { gap: 6px; margin: 12px 0 16px; }
+.chips li { padding: 2px 10px; font-size: 13px; }
+.card-wide .card-media { min-height: 220px; }
+.card-wide .card-body { padding: 24px 30px; }
+.why-list li { padding: 20px 0; gap: 20px; }
+.why-list h3 { font-size: 23px; }
+.why-list p { font-size: 16px; }
+.steps b { width: 50px; height: 50px; font-size: 20px; margin-bottom: 16px; }
+.steps::before { top: 25px; }
+.contact-list { margin-top: 24px; gap: 10px; }
+.contact-list a, .contact-list .static { padding: 11px 14px; }
+.quote { padding: clamp(24px, 3vw, 36px); }
+.quote label { margin-bottom: 12px; }
+.quote textarea { min-height: 80px; }
+.site-footer { padding-top: 52px; }
+.footer-grid { padding-bottom: 32px; }
+
+@media (min-width: 1200px) {
+  .cards { grid-template-columns: repeat(4, 1fr); }
+  .card-wide { grid-column: span 2; max-width: none; }
+  .card-wide .card-media { flex-basis: 44%; min-height: 0; }
+  .card-wide .card-body { padding: 20px 22px; }
+}
+
+/* =========================================================
    RESPONSIVE
    ========================================================= */
 @media (max-width: 1080px) {
@@ -400,13 +444,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hero-actions .btn { flex: 1 1 100%; }
   .cards { grid-template-columns: 1fr; }
   .card-wide { flex-direction: column; }
-  .card-wide .card-media { min-height: 0; aspect-ratio: 16 / 10; }
-  .card-wide .card-body { padding: 26px; }
+  .card-wide .card-media { min-height: 0; aspect-ratio: 16 / 9; }
+  .card-wide .card-body { padding: 20px 22px; }
   .why-list { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; gap: 18px; }
+  .steps::before { display: none; }
+  .steps li { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; align-items: start; }
+  .steps b { grid-row: span 2; width: 44px; height: 44px; font-size: 18px; margin: 0; box-shadow: none; }
+  .steps h3 { font-size: 20px; margin-bottom: 4px; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); margin-bottom: 20px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { white-space: nowrap; flex: none; padding: 8px 16px; }
+  .why-list li { padding: 16px 0; }
+  .pillar { padding: 24px 22px; }
   .form-row { grid-template-columns: 1fr; gap: 0; }
   .materials em { margin-inline-start: 0; width: 100%; }
-  .footer-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
   .wa-float { width: 54px; height: 54px; inset-inline-start: 16px; bottom: 16px; }
   .footer-bottom { padding-bottom: 90px; }
 }
