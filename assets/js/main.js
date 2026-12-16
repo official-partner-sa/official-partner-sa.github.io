@@ -137,6 +137,120 @@
     });
   });
 
+  /* Product advisor: rule-based suggestions (no AI, no server) */
+  const advForm = document.getElementById("advForm");
+  const advOut = document.getElementById("advOut");
+  if (advForm && advOut) {
+    const S = {
+      design: "التصميم الإبداعي", gifts: "الهدايا الدعائية", paper: "المطبوعات الورقية",
+      apparel: "الملابس والزي الموحد", subl: "طباعة السبليميشن", badge: "حامل البطاقة والكرت الشخصي",
+      sign: "البراندينج واللوحات", events: "تجهيز المعارض والفعاليات",
+    };
+    // tier: 1 economical · 2 mid · 3 premium
+    const P = {
+      identity:    { n: "تصميم هوية بصرية", s: S.design, t: 2, r: "شعار وألوان موحّدة تجعل كل ما تطبعه يبدو جزءاً من علامة واحدة." },
+      cards:       { n: "كروت شخصية", s: S.paper, t: 1, img: "business-cards.jpg", r: "أبسط طريقة ليبقى رقمك واسمك مع العميل بعد اللقاء." },
+      stationery:  { n: "أوراق رسمية وظروف", s: S.paper, t: 1, r: "مظهر رسمي موحّد لمراسلاتك وعروض الأسعار." },
+      brochure:    { n: "بروشورات ومطويات", s: S.paper, t: 1, r: "تشرح خدماتك في يد العميل حتى بعد أن يغادر." },
+      packaging:   { n: "علب وأكياس تغليف مطبوعة", s: S.paper, t: 2, r: "كل طلب يخرج من عندك يصبح إعلاناً متنقلاً." },
+      tumbler:     { n: "مغ حراري", s: S.gifts, t: 1, img: "tumbler.jpg", r: "يُستخدم كل يوم، فيبقى شعارك أمام العميل طويلاً." },
+      mug:         { n: "مغ سيراميك", s: S.gifts, t: 1, img: "mug.jpg", r: "هدية مكتبية عملية بتكلفة منخفضة." },
+      tote:        { n: "توت باغ", s: S.gifts, t: 1, img: "tote-bag.jpg", r: "يحمله الناس في الشارع والمعارض، فيصل شعارك أبعد." },
+      pouch:       { n: "أكياس قماشية برباط", s: S.gifts, t: 1, img: "pouches.jpg", r: "تغليف أنيق للهدايا الصغيرة والتوزيعات." },
+      giftbox:     { n: "بوكس هدايا VIP", s: S.gifts, t: 3, img: "gift-set.jpg", r: "انطباع فاخر لكبار العملاء والشركاء والضيوف." },
+      tshirt:      { n: "تيشيرتات وهوديات", s: S.apparel, t: 1, img: "apparel.jpg", r: "فريق بزي موحّد يبدو منظّماً ويسهل التعرّف عليه." },
+      cap:         { n: "كابات", s: S.apparel, t: 1, img: "cap.jpg", r: "إضافة اقتصادية للزي، مناسبة للعمل والفعاليات الخارجية." },
+      uniform:     { n: "زي عمل بتطريز (بولو وأفرولات)", s: S.apparel, t: 2, r: "لباس يتحمّل الاستخدام اليومي ويحمل هويتك بثبات." },
+      lanyard:     { n: "حامل بطاقة وبطاقات تعريفية", s: S.badge, t: 1, img: "lanyards.jpg", r: "يعرّف الحضور بفريقك وينظّم الدخول." },
+      rollup:      { n: "رول أب", s: S.sign, t: 1, img: "rollup.jpg", r: "سهل الحمل والتركيب، ينقل رسالتك في أي مكان." },
+      stickers:    { n: "ستكرات زجاج وجدران", s: S.sign, t: 1, r: "تحوّل الزجاج والجدران الفارغة إلى مساحة تعرّف بك." },
+      storefront:  { n: "لوحة واجهة", s: S.sign, t: 3, r: "أول ما يراه المارّ، وتعمل لصالحك على مدار الساعة." },
+      backdrop:    { n: "باك دروب", s: S.subl, t: 2, img: "backdrop.jpg", r: "خلفية للمنصّة والتصوير تظهر في كل صورة تُلتقط." },
+      featherflag: { n: "أعلام ريشية", s: S.subl, t: 1, img: "feather-flag.jpg", r: "تلفت الانتباه من بعيد عند المدخل أو على الطريق." },
+      deskflag:    { n: "أعلام مكتبية", s: S.subl, t: 1, img: "desk-flag-gold.jpg", r: "لمسة رسمية لطاولات الاستقبال والاجتماعات." },
+      sash:        { n: "وشاحات مطبوعة", s: S.subl, t: 1, img: "sash.jpg", r: "تذكار شخصي للخرّيجين أو علامة مميزة للمنظّمين." },
+    };
+    // Goal -> products in order of relevance
+    const GOAL = {
+      opening:  ["storefront", "featherflag", "rollup", "stickers", "cards", "packaging", "tote", "tumbler", "tshirt", "brochure"],
+      expo:     ["backdrop", "rollup", "lanyard", "tote", "featherflag", "brochure", "tshirt", "cap", "tumbler", "deskflag"],
+      team:     ["tshirt", "uniform", "cap", "lanyard", "cards", "tumbler", "mug"],
+      gifts:    ["giftbox", "tumbler", "mug", "tote", "pouch", "deskflag", "cards"],
+      grad:     ["sash", "backdrop", "pouch", "mug", "tote", "rollup", "deskflag", "cap"],
+      identity: ["identity", "cards", "stationery", "packaging", "storefront", "stickers", "tshirt", "brochure"],
+    };
+    // Business type -> extra weight
+    const BIZ = {
+      cafe:    { packaging: 4, tumbler: 3, mug: 3, tshirt: 2, cap: 2, stickers: 2, storefront: 2 },
+      company: { cards: 3, stationery: 3, deskflag: 3, giftbox: 2, lanyard: 2, mug: 1, brochure: 1 },
+      shop:    { packaging: 4, tote: 3, pouch: 3, stickers: 2, storefront: 2, cards: 1 },
+      school:  { sash: 4, lanyard: 3, tshirt: 2, cap: 1, backdrop: 1, mug: 1 },
+      gov:     { deskflag: 4, lanyard: 3, backdrop: 2, giftbox: 2, rollup: 1, stationery: 1 },
+      sport:   { tshirt: 4, cap: 3, featherflag: 2, tumbler: 2, backdrop: 1, sash: 1 },
+    };
+
+    const label = (name) => advForm.querySelector(`input[name="${name}"]:checked`)?.nextElementSibling.textContent.trim();
+    const pick = (name) => advForm.querySelector(`input[name="${name}"]:checked`)?.value;
+    let current = [];
+    let shown = false;
+
+    const suggest = (biz, goal, budget) => {
+      const score = {};
+      GOAL[goal].forEach((k, i) => { score[k] = (score[k] || 0) + (12 - i); });
+      Object.entries(BIZ[biz]).forEach(([k, w]) => { score[k] = (score[k] || 0) + w * 2; });
+      Object.keys(score).forEach((k) => {
+        const t = P[k].t;
+        if (budget === "low") { if (t === 3) delete score[k]; else if (t === 2) score[k] -= 4; }
+        if (budget === "high" && t === 3) score[k] += 5;
+      });
+      return Object.entries(score).filter(([, v]) => v > 0)
+        .sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k]) => k);
+    };
+
+    const render = () => {
+      const biz = pick("biz"), goal = pick("goal"), budget = pick("budget");
+      if (!biz || !goal) return;
+      current = suggest(biz, goal, budget);
+      const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      advOut.innerHTML = `
+        <div class="adv-head">
+          <div><h3>اقتراحاتنا لك</h3><p>${esc(label("biz"))} · ${esc(label("goal"))} · ميزانية ${esc(label("budget"))}</p></div>
+        </div>
+        <ol class="adv-list">${current.map((k, i) => {
+          const p = P[k];
+          const media = p.img
+            ? `<img src="assets/img/products/${p.img}" alt="" loading="lazy">`
+            : `<span class="adv-ph"><img src="assets/img/logo-mark-dark.png" alt=""></span>`;
+          return `<li class="adv-item" style="animation-delay:${i * 60}ms">
+            <figure>${media}</figure>
+            <div><small>${esc(p.s)}</small><h4>${esc(p.n)}</h4><p>${esc(p.r)}</p></div>
+          </li>`;
+        }).join("")}</ol>
+        <div class="adv-cta">
+          <a class="btn btn-yellow" href="#contact" id="advSend">
+            <svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> اطلب عرض سعر لهذه المنتجات
+          </a>
+          <p>نراجع اقتراحاتك ونرسل لك عرضاً مناسباً لكمياتك وموعدك.</p>
+        </div>`;
+      document.getElementById("advSend").addEventListener("click", () => {
+        select.value = P[current[0]].s;
+        select.classList.remove("invalid");
+        form.elements.details.value =
+          `من مستشار المنتجات (${label("biz")} · ${label("goal")} · ميزانية ${label("budget")}):\n` +
+          current.map((k) => `- ${P[k].n}`).join("\n") + "\n";
+        setTimeout(() => form.elements.name.focus({ preventScroll: true }), 700);
+      });
+    };
+    advForm.addEventListener("change", () => {
+      render();
+      if (!shown && current.length) {
+        shown = true;
+        if (window.innerWidth <= 1080) advOut.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    advForm.addEventListener("submit", (e) => e.preventDefault());
+  }
+
   /* Quote form -> WhatsApp message */
   const err = document.getElementById("formError");
   form.addEventListener("submit", (e) => {

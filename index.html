@@ -164,7 +164,7 @@
     <header class="section-head reveal">
       <p class="eyebrow">Our products</p>
       <h2>المنتجات</h2>
-      <p>اختر الفئة لتعرف ماذا نقدم فيها بالضبط، واطلب عرض السعر مباشرة من البطاقة.</p>
+      <p>اختر الفئة لتعرف ماذا نقدم فيها بالضبط، واطلب عرض السعر مباشرة من البطاقة. <a class="adv-link" href="#advisor">ما تدري وش تحتاج؟ جرّب مستشار المنتجات ←</a></p>
     </header>
 
     <div class="tabs reveal" role="tablist" aria-label="فئات الخدمات">
@@ -313,6 +313,59 @@
       <span>الورق</span><span>القماش</span><span>الأكريليك</span><span>المعادن</span>
       <em>بتقنيات الطباعة الرقمية · السبليميشن · المل برنت · التطريز</em>
     </p>
+  </div>
+</section>
+
+<!-- ============ ADVISOR ============ -->
+<section class="section advisor" id="advisor">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow eyebrow-light">Product advisor</p>
+      <h2>ما تدري وش تحتاج؟</h2>
+      <p>جاوب على ثلاثة أسئلة سريعة، ونقترح لك المنتجات الأنسب لنشاطك ومناسبتك.</p>
+    </header>
+
+    <div class="adv-grid">
+      <form class="adv-form reveal" id="advForm" aria-label="مستشار المنتجات">
+        <fieldset>
+          <legend><b>1</b> نوع نشاطك</legend>
+          <div class="adv-opts">
+            <label><input type="radio" name="biz" value="cafe"><span>مقهى أو مطعم</span></label>
+            <label><input type="radio" name="biz" value="company"><span>شركة أو مكتب</span></label>
+            <label><input type="radio" name="biz" value="shop"><span>متجر أو علامة تجارية</span></label>
+            <label><input type="radio" name="biz" value="school"><span>مدرسة أو جامعة</span></label>
+            <label><input type="radio" name="biz" value="gov"><span>جهة حكومية أو منظِّم فعاليات</span></label>
+            <label><input type="radio" name="biz" value="sport"><span>نادٍ أو فريق رياضي</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><b>2</b> المناسبة أو الهدف</legend>
+          <div class="adv-opts">
+            <label><input type="radio" name="goal" value="opening"><span>افتتاح أو إطلاق</span></label>
+            <label><input type="radio" name="goal" value="expo"><span>معرض أو مؤتمر</span></label>
+            <label><input type="radio" name="goal" value="team"><span>تجهيز فريق العمل</span></label>
+            <label><input type="radio" name="goal" value="gifts"><span>هدايا للعملاء</span></label>
+            <label><input type="radio" name="goal" value="grad"><span>تخرّج أو حفل</span></label>
+            <label><input type="radio" name="goal" value="identity"><span>هوية جديدة أو تجديد</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><b>3</b> الميزانية التقريبية</legend>
+          <div class="adv-opts">
+            <label><input type="radio" name="budget" value="low"><span>اقتصادية</span></label>
+            <label><input type="radio" name="budget" value="mid" checked><span>متوسطة</span></label>
+            <label><input type="radio" name="budget" value="high"><span>مفتوحة</span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="adv-out" id="advOut" aria-live="polite">
+        <div class="adv-empty">
+          <svg class="i-lg" aria-hidden="true"><use href="#i-star"/></svg>
+          <p>اختر نوع نشاطك والمناسبة، وتظهر اقتراحاتك هنا فوراً.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
